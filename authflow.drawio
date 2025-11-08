@@ -1,0 +1,83 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36" version="28.2.9">
+  <diagram id="auth-code-flow" name="OAuth2 Authorization Code Flow">
+    <mxGraphModel dx="1965" dy="1893" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" value="User (Browser)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="260" y="-640" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="Client App&#xa;(Frontend + Backend)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="260" y="-460" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="authz" value="Authorization Server" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="710" y="-400" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="resource" value="Resource Server&#xa;(Protected API)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="260" y="-180" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="step1" value="1. Login Request" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="279.997619047619" y="-580" as="sourcePoint" />
+            <mxPoint x="279.997619047619" y="-460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step2" value="2. Redirect to Authorization Server&#xa;(Auth Request)" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;curved=1;entryX=0.622;entryY=0.033;entryDx=0;entryDy=0;exitX=0.358;exitY=-0.04;exitDx=0;exitDy=0;entryPerimeter=0;exitPerimeter=0;" parent="1" source="client" target="authz" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="-560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step3" value="3. User Authenticates &amp; Grants Consent" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;dashed=1;curved=1;entryX=0.933;entryY=0.092;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="user" target="authz" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="-710" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step4" value="4. Redirect Back with Authorization Code" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;curved=1;entryX=0.25;entryY=0;entryDx=0;entryDy=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" parent="1" source="authz" target="client" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="-610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step5" value="5. Exchange Code for Tokens&#xa;(Access, ID, Refresh)" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;entryX=0.437;entryY=-0.058;entryDx=0;entryDy=0;curved=1;entryPerimeter=0;" parent="1" source="client" target="authz" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="-520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step6" value="6. Return Tokens" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;curved=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="authz" target="client" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="810" y="-380" as="sourcePoint" />
+            <mxPoint x="440" y="-420" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="580" y="-480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step7" value="7. API Call with Access Token" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" parent="1" source="client" target="resource" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="-320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="step8" value="8. Protected Resource Response" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;entryX=0.75;entryY=1;entryDx=0;entryDy=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" parent="1" source="resource" target="client" edge="1">
+          <mxGeometry x="-0.5714" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="-310" />
+            </Array>
+            <mxPoint y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6xBHaiz6pYeWFScwNTrD-3" value="Authorization Code Flow" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="465" y="-820" width="170" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
